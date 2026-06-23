@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ООО «ТМК» — LED-экраны для бизнеса</title>
+  <meta name="description" content="Производство и поставка LED-панелей и экранов для бизнеса. ООО «ТМК» — надёжный партнёр для вашей рекламы и цифровых решений." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --dark: #111318;
+      --card: #16191f;
+      --border: #232733;
+      --accent: #3b82f6;
+      --accent2: #60a5fa;
+      --text: #e8eaf0;
+      --muted: #8b93a7;
+      --white: #ffffff;
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 64px;
+      background: rgba(17,19,24,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-size: 1.4rem; font-weight: 700; letter-spacing: 0.05em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--accent); color: var(--white);
+      padding: 0.45rem 1.2rem; border-radius: 8px;
+      text-decoration: none; font-size: 0.9rem; font-weight: 600;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent2); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 100px 5% 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(59,130,246,0.12) 0%, transparent 70%),
+                  linear-gradient(180deg, #0a0a0a 0%, #111318 100%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content { position: relative; max-width: 760px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(59,130,246,0.15); color: var(--accent2);
+      border: 1px solid rgba(59,130,246,0.3);
+      padding: 0.35rem 1rem; border-radius: 99px;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800; line-height: 1.15;
+      margin-bottom: 1.25rem; color: var(--white);
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p {
+      font-size: 1.1rem; color: var(--muted); max-width: 560px; margin: 0 auto 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: var(--white);
+      padding: 0.85rem 2rem; border-radius: var(--radius);
+      text-decoration: none; font-weight: 700; font-size: 1rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      padding: 0.85rem 2rem; border-radius: var(--radius);
+      text-decoration: none; font-weight: 600; font-size: 1rem;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .btn-outline:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    /* STATS BAR */
+    .stats {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 5%;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.5rem; text-align: center;
+    }
+    .stat-num { font-size: 2rem; font-weight: 800; color: var(--white); }
+    .stat-num span { color: var(--accent); }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* SECTION */
+    section { padding: 80px 5%; }
+    .section-tag {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800; color: var(--white); margin-bottom: 1rem;
+    }
+    .section-sub { color: var(--muted); max-width: 560px; font-size: 1rem; }
+
+    /* PRODUCTS */
+    .products { background: var(--black); }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .product-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .product-img {
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(59,130,246,0.02));
+    }
+    .product-body { padding: 1.5rem; }
+    .product-body h3 { font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+    .product-body p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; }
+    .product-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .tag {
+      background: rgba(59,130,246,0.12); color: var(--accent2);
+      padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+    }
+
+    /* WHY */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .why-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: border-color 0.2s;
+    }
+    .why-card:hover { border-color: var(--accent); }
+    .why-icon {
+      width: 48px; height: 48px;
+      background: rgba(59,130,246,0.12);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1rem;
+    }
+    .why-card h3 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+    .why-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* HOW IT WORKS */
+    .how { background: var(--black); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0; margin-top: 3rem; position: relative;
+    }
+    .step {
+      padding: 2rem 1.5rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: var(--radius);
+      text-align: center;
+      margin: 0.5rem;
+    }
+    .step-num {
+      width: 44px; height: 44px;
+      background: var(--accent); color: var(--white);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem; margin: 0 auto 1rem;
+    }
+    .step h3 { font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+    .step p { font-size: 0.85rem; color: var(--muted); }
+
+    /* CONTACT */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start; margin-top: 3rem;
+    }
+    .contact-info p { color: var(--muted); margin-bottom: 2rem; }
+    .contact-detail {
+      display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem;
+    }
+    .contact-detail-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: rgba(59,130,246,0.12);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .contact-detail-text strong { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.2rem; }
+    .contact-detail-text span { color: var(--text); font-size: 0.95rem; }
+
+    .contact-form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+    .contact-form h3 { font-size: 1.2rem; font-weight: 700; color: var(--white); margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.4rem; }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--dark); color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.7rem 1rem;
+      font-size: 0.95rem; font-family: inherit;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--accent); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select option { background: var(--dark); }
+    .btn-submit {
+      width: 100%; background: var(--accent); color: var(--white);
+      padding: 0.85rem; border-radius: var(--radius);
+      border: none; font-size: 1rem; font-weight: 700; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: var(--accent2); }
+    .form-success {
+      display: none;
+      text-align: center; padding: 2rem;
+      color: #4ade80; font-weight: 600;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo { font-size: 1.2rem; font-weight: 700; color: var(--white); }
+    .footer-logo span { color: var(--accent); }
+    .footer-meta { font-size: 0.8rem; color: var(--muted); text-align: right; }
+    .footer-meta a { color: var(--muted); text-decoration: none; }
+    .footer-meta a:hover { color: var(--accent); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .contact-wrap { grid-template-columns: 1fr; gap: 2rem; }
+      footer { text-align: center; flex-direction: column; }
+      .footer-meta { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">ТМ<span>К</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">Продукция</a></li>
+    <li><a href="#why">Преимущества</a></li>
+    <li><a href="#how">Как работаем</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Получить КП</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Производство · Поставка · Монтаж</div>
+    <h1>LED-экраны для<br/><em>вашего бизнеса</em></h1>
+    <p>Производим и поставляем высококачественные LED-панели для рекламы, навигации и цифровых инсталляций. B2B-партнёрство по всей России.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Запросить коммерческое предложение</a>
+      <a href="#products" class="btn-outline">Смотреть продукцию</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div>
+    <div class="stat-num">P<span>2</span>–P<span>10</span></div>
+    <div class="stat-label">Шаг пикселя</div>
+  </div>
+  <div>
+    <div class="stat-num"><span>1000</span>+</div>
+    <div class="stat-label">нит яркость</div>
+  </div>
+  <div>
+    <div class="stat-num"><span>5</span> лет</div>
+    <div class="stat-label">Гарантия на модули</div>
+  </div>
+  <div>
+    <div class="stat-num"><span>24/7</span></div>
+    <div class="stat-label">Техническая поддержка</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-tag">Продукция</div>
+  <h2 class="section-title">LED-решения под любую задачу</h2>
+  <p class="section-sub">Изготавливаем экраны под нестандартные размеры и задачи — от небольших витрин до масштабных уличных конструкций.</p>
+
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img">🏙️</div>
+      <div class="product-body">
+        <h3>Уличные LED-экраны</h3>
+        <p>Высокая яркость от 5000 нит, защита IP65. Для рекламных конструкций, фасадов и DOOH-размещения.</p>
+        <div class="product-tags">
+          <span class="tag">IP65</span>
+          <span class="tag">P4–P10</span>
+          <span class="tag">DOOH</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🏢</div>
+      <div class="product-body">
+        <h3>Интерьерные LED-панели</h3>
+        <p>Тонкие модули с высоким разрешением для торговых центров, офисов, выставочных стендов.</p>
+        <div class="product-tags">
+          <span class="tag">P2–P4</span>
+          <span class="tag">4K</span>
+          <span class="tag">Indoor</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">📺</div>
+      <div class="product-body">
+        <h3>Видеостены</h3>
+        <p>Бесшовные видеостены любой конфигурации для event-площадок, шоу-румов и командных центров.</p>
+        <div class="product-tags">
+          <span class="tag">Бесшовные</span>
+          <span class="tag">Custom</span>
+          <span class="tag">HDR</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🚦</div>
+      <div class="product-body">
+        <h3>Информационные табло</h3>
+        <p>Транспортные и навигационные табло для вокзалов, аэропортов, торговых и бизнес-центров.</p>
+        <div class="product-tags">
+          <span class="tag">Навигация</span>
+          <span class="tag">Транспорт</span>
+          <span class="tag">API</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="section-tag">Почему ТМК</div>
+  <h2 class="section-title">Наши преимущества</h2>
+  <p class="section-sub">Работаем напрямую — без посредников. Производство, логистика и поддержка в одном партнёре.</p>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🏭</div>
+      <h3>Собственное производство</h3>
+      <p>Контролируем качество на каждом этапе. Изготавливаем нестандартные размеры и конфигурации.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⚡</div>
+      <h3>Быстрые сроки</h3>
+      <p>Стандартные позиции — со склада. Индивидуальные проекты — в согласованные сроки без задержек.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔧</div>
+      <h3>Монтаж и пусконаладка</h3>
+      <p>Выполняем установку, настройку и обучение персонала. Полное сопровождение проекта.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📋</div>
+      <h3>Полный пакет документов</h3>
+      <p>Работаем с юридическими лицами. Договор, счёт, накладные, гарантийные документы.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🛡️</div>
+      <h3>Гарантия 5 лет</h3>
+      <p>Гарантийное и постгарантийное обслуживание. Запасные части в наличии на складе.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💡</div>
+      <h3>Технические консультации</h3>
+      <p>Подбор оборудования под проект, расчёт мощности и светового потока, визуализация.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="how">
+  <div class="section-tag">Процесс работы</div>
+  <h2 class="section-title">Как мы работаем</h2>
+  <p class="section-sub">От заявки до запуска экрана — чёткий процесс без лишних звонков и согласований.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Заявка</h3>
+      <p>Оставляете заявку или звоните. Уточняем задачу и требования к объекту.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Коммерческое предложение</h3>
+      <p>Готовим КП с подбором оборудования, ценой и сроками в течение 1 рабочего дня.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Договор и оплата</h3>
+      <p>Подписываем договор, выставляем счёт. Работаем по предоплате и постоплате.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Производство и доставка</h3>
+      <p>Изготавливаем или отгружаем со склада. Доставляем по всей России.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <h3>Монтаж и запуск</h3>
+      <p>Монтируем, настраиваем, обучаем сотрудников. Сдаём объект с документами.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Контакты</div>
+  <h2 class="section-title">Связаться с нами</h2>
+  <p class="section-sub">Оставьте заявку — подберём решение и пришлём коммерческое предложение.</p>
+
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <p>Работаем с дилерами, рекламными агентствами, торговыми сетями, застройщиками и государственными заказчиками.</p>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-text">
+          <strong>Юридический адрес</strong>
+          <span>Калужская обл., р-н Жуковский,<br/>д. Орехово, ул. Лесная, д. 3</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">✉️</div>
+        <div class="contact-detail-text">
+          <strong>E-mail</strong>
+          <span><a href="mailto:info@tmk-led.ru" style="color:var(--accent2);text-decoration:none;">info@tmk-led.ru</a></span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">🏛️</div>
+        <div class="contact-detail-text">
+          <strong>Реквизиты</strong>
+          <span>ООО «ТМК» · ИНН 4000036766 · КПП 400001001</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Запросить коммерческое предложение</h3>
+      <div id="form-fields">
+        <div class="form-group">
+          <label>Название компании *</label>
+          <input type="text" id="company" placeholder="ООО «Ваша Компания»" />
+        </div>
+        <div class="form-group">
+          <label>Контактное лицо *</label>
+          <input type="text" id="name" placeholder="Иван Иванов" />
+        </div>
+        <div class="form-group">
+          <label>Телефон или e-mail *</label>
+          <input type="text" id="contact" placeholder="+7 (999) 000-00-00" />
+        </div>
+        <div class="form-group">
+          <label>Тип экрана</label>
+          <select id="type">
+            <option value="">— Выберите —</option>
+            <option>Уличный LED-экран</option>
+            <option>Интерьерная LED-панель</option>
+            <option>Видеостена</option>
+            <option>Информационное табло</option>
+            <option>Не знаю, нужна консультация</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Комментарий / размеры</label>
+          <textarea id="comment" placeholder="Опишите задачу или укажите примерные размеры…"></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitForm()">Отправить заявку</button>
+      </div>
+      <div class="form-success" id="form-success">
+        ✅ Заявка принята! Свяжемся с вами в ближайшее время.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ТМ<span>К</span></div>
+  <div class="footer-meta">
+    ООО «ТМК» · ИНН 4000036766<br/>
+    © 2026 Все права защищены
+  </div>
+</footer>
+
+<script>
+  function submitForm() {
+    const company = document.getElementById('company').value.trim();
+    const name = document.getElementById('name').value.trim();
+    const contact = document.getElementById('contact').value.trim();
+    if (!company || !name || !contact) {
+      alert('Пожалуйста, заполните обязательные поля: компания, имя, контакт.');
+      return;
+    }
+    document.getElementById('form-fields').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
